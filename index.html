@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sacos para Mujer | Boutique</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #c14976;
+      --primary-dark: #9b305a;
+      --secondary: #fbbf24;
+      --bg: #fdf2f8;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.18);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition: 0.2s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(248, 113, 113, 0.24), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(244, 114, 182, 0.26), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* CONTENEDOR GLOBAL */
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #fecaca, #f97373);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(248, 113, 113, 0.5);
+      font-size: 1.1rem;
+    }
+
+    .logo-text-main {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .logo-text-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f97373, #ec4899);
+      transition: width 0.2s ease-out;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 2.4rem;
+      line-height: 1.15;
+      margin-bottom: 0.7rem;
+      color: #111827;
+    }
+
+    .hero-text h1 span {
+      color: var(--primary);
+    }
+
+    .hero-text p {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      max-width: 420px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .badge {
+      padding: 0.25rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      background: rgba(255, 255, 255, 0.9);
+      color: #b91c1c;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .badge i {
+      font-size: 0.7rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 0.7rem 1.7rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fdf2f8;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 14px 32px rgba(190, 24, 93, 0.55);
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+    }
+
+    .btn-primary i {
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(190, 24, 93, 0.7);
+      filter: brightness(1.02);
+    }
+
+    .btn-ghost {
+      border-radius: var(--radius-pill);
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      background: rgba(255, 255, 255, 0.7);
+      color: #4b5563;
+      cursor: pointer;
+    }
+
+    .btn-ghost i {
+      color: #f97373;
+    }
+
+    /* HERO CARRUSEL */
+    .hero-gallery {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-xl);
+      padding: 0.9rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-gallery-inner {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.3rem;
+    }
+
+    .hero-item {
+      min-width: 180px;
+      max-width: 200px;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      background: #f9fafb;
+      scroll-snap-align: start;
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      flex-shrink: 0;
+    }
+
+    .hero-item img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .hero-item-info {
+      padding: 0.5rem 0.7rem 0.6rem;
+    }
+
+    .hero-item-info h4 {
+      font-size: 0.85rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-item-info span {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero-gallery-label {
+      position: absolute;
+      top: 0.8rem;
+      left: 1rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .hero-gallery-label i {
+      font-size: 0.7rem;
+      color: #f97373;
+    }
+
+    /* SECCIÓN PRODUCTOS */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1rem;
+      margin-top: 0.5rem;
+      gap: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .section-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(248, 250, 252, 0.95);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.3);
+      border-color: rgba(244, 114, 182, 0.5);
+    }
+
+    .product-img-wrapper {
+      position: relative;
+      overflow: hidden;
+      max-height: 260px;
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: transform 0.4s ease-out;
+    }
+
+    .product-card:hover .product-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .product-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      font-size: 0.7rem;
+      display: inline-flex;
+      gap: 0.3rem;
+      align-items: center;
+      color: #b91c1c;
+      font-weight: 500;
+    }
+
+    .product-pill i {
+      font-size: 0.65rem;
+    }
+
+    .product-body {
+      padding: 0.75rem 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 0.2rem;
+    }
+
+    .product-price small {
+      color: #6b7280;
+      font-weight: 400;
+      margin-left: 0.25rem;
+      font-size: 0.75rem;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .product-footer select {
+      flex: 1;
+      border-radius: var(--radius-pill);
+      border: 1px solid #e5e7eb;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      background: #f9fafb;
+      color: #4b5563;
+      outline: none;
+    }
+
+    .btn-add {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f97373, #ec4899);
+      color: #fdf2f8;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      box-shadow: 0 10px 22px rgba(236, 72, 153, 0.55);
+      white-space: nowrap;
+    }
+
+    .btn-add i {
+      font-size: 0.75rem;
+    }
+
+    /* FAB CARRITO */
+    .cart-fab {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.1rem;
+      border-radius: 999px;
+      border: none;
+      padding: 0.7rem 1.1rem;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+      cursor: pointer;
+      z-index: 50;
+      font-size: 0.9rem;
+    }
+
+    .cart-fab i {
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .cart-count {
+      background: #f97373;
+      color: #fff7ed;
+      border-radius: 999px;
+      padding: 0 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* PANEL CARRITO */
+    .cart-panel-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .cart-panel {
+      width: 100%;
+      max-width: 420px;
+      background: #020617;
+      color: #e5e7eb;
+      border-radius: 18px 18px 0 0;
+      padding: 1rem 1rem 1.1rem;
+      box-shadow: 0 -18px 45px rgba(15, 23, 42, 1);
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1.8rem; /* 🔼 subimos la tarjeta del carrito */
+    }
+
+    .cart-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .cart-panel-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .cart-panel-header button {
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+      margin-top: 0.3rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      gap: 0.6rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 0.75rem;
+    }
+
+    .cart-item-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .cart-item-meta {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 0.1rem;
+    }
+
+    .cart-item-qty {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      text-align: right;
+    }
+
+    .cart-summary {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      color: #9ca3af;
+    }
+
+    .cart-actions {
+      margin-top: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .btn-whatsapp {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #22c55e;
+      color: #ecfdf5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 14px 32px rgba(22, 163, 74, 0.8);
+    }
+
+    .btn-whatsapp i {
+      font-size: 1rem;
+    }
+
+    .cart-note {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    /* TOASTS (alertas bonitas) */
+    .toast-container {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .toast {
+      min-width: 220px;
+      max-width: 320px;
+      border-radius: 999px;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #f9fafb;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.7);
+      pointer-events: auto;
+      animation: slideDown 0.25s ease-out, fadeOut 0.3s ease-in 2.2s forwards;
+    }
+
+    .toast i {
+      font-size: 0.95rem;
+    }
+
+    .toast--success {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .toast--warning {
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+    }
+
+    .toast--info {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-gallery {
+        order: -1;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .cart-panel-backdrop {
+        align-items: flex-end;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding-inline: 0.65rem;
+      }
+
+      .product-body {
+        padding-inline: 0.7rem;
+      }
+
+      .cart-fab {
+        padding-inline: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">JP</div>
+        <div>
+          <div class="logo-text-main">Sacos Boutique</div>
+          <div class="logo-text-sub">Hechos para ti</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#productos">Colección</a>
+        <a href="#productos">Nuevos</a>
+        <a href="#productos">Ofertas</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-text">
+          <div class="hero-badges">
+            <div class="badge"><i class="fa-solid fa-star"></i> Nueva colección</div>
+            <div class="badge"><i class="fa-solid fa-truck"></i> Envíos nacionales</div>
+          </div>
+          <h1>Sacos para mujer <span>cómodos y elegantes</span>.</h1>
+          <p>Elige el saco perfecto para tu día a día: telas suaves, colores modernos y tallas reales pensadas para mujeres reales.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="scrollToProductos()">
+              <i class="fa-solid fa-bag-shopping"></i>
+              Ver colección
+            </button>
+            <button class="btn-ghost" onclick="scrollToProductos()">
+              <i class="fa-solid fa-arrow-down"></i>
+              Ver sacos disponibles
+            </button>
+          </div>
+        </div>
+
+        <!-- Carrusel simple con algunos sacos -->
+        <div class="hero-gallery">
+          <div class="hero-gallery-label">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> Desliza para ver
+          </div>
+          <div class="hero-gallery-inner" id="heroDestacados">
+            <!-- JS insertará algunos productos destacados -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTOS -->
+      <section id="productos">
+        <div class="section-header">
+          <h2>Nuestros sacos</h2>
+          <p>Selecciona la talla y agrégalo al carrito. Luego finalizas por WhatsApp 💕</p>
+        </div>
+
+        <div class="products-grid" id="lista-productos">
+          <!-- JS llena las tarjetas aquí -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Contenedor de TOASTS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Botón flotante carrito -->
+  <button class="cart-fab" id="cartFab" onclick="toggleCart(true)">
+    <i class="fa-solid fa-bag-shopping"></i>
+    <span>Carrito</span>
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+
+  <!-- Panel carrito -->
+  <div class="cart-panel-backdrop" id="cartBackdrop">
+    <div class="cart-panel">
+      <div class="cart-panel-header">
+        <h3>Tu carrito</h3>
+        <button onclick="toggleCart(false)">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <span id="cartItemsSummary">0 prendas</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-whatsapp" onclick="finalizarPorWhatsapp()">
+          <i class="fa-brands fa-whatsapp"></i>
+          Finalizar pedido por WhatsApp
+        </button>
+        <p class="cart-note">
+          Al hacer clic se abrirá WhatsApp con el detalle de tu pedido (producto, talla, cantidad y foto).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "573504490817";
+
+    const productos = [
+      {
+        id: 1,
+        nombre: "Saco tejido ideal para clima frio",
+        precio: 0,
+        descripcion: "Tejido suave, ideal para clima fresco.",
+        precio: 0,
+        imagen: "https://i.imgur.com/psBxXkw.jpeg",
+        tallas: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 2,
+        nombre: "Saco tejido ideal para clima frio",
+        precio: 0,
+        descripcion: "Tejido suave, ideal para clima fresco.",
+        imagen: "https://i.imgur.com/c7XyqeJ.jpeg",
+        tallas: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 3,
+        nombre: "Saco tejido ideal para clima frio",
+        precio: 0,
+        descripcion: "Tejido suave, ideal para clima fresco.",
+        imagen: "https://i.imgur.com/9fwVqsz.jpeg",
+        tallas: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 4,
+        nombre: "Saco tejido crema",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 0,
+        imagen: "https://i.imgur.com/f9PXqSQ.jpeg",
+        tallas: ["S", "M", "L"]
+      }
+    ];
+
+    const carrito = [];
+
+    function formatearPrecio(valor) {
+      return valor.toLocaleString("es-CO", {
+        style: "currency",
+        currency: "COP",
+        minimumFractionDigits: 0
+      });
+    }
+
+    // 🔔 TOAST BONITO
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast toast--${type}`;
+
+      let icon = "fa-circle-info";
+      if (type === "success") icon = "fa-check-circle";
+      if (type === "warning") icon = "fa-triangle-exclamation";
+
+      toast.innerHTML = `
+        <i class="fa-solid ${icon}"></i>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 2500);
+    }
+
+    function renderProductos() {
+      const contenedor = document.getElementById("lista-productos");
+      contenedor.innerHTML = "";
+
+      productos.forEach(prod => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        card.innerHTML = `
+          <div class="product-img-wrapper">
+            <span class="product-pill">
+              <i class="fa-solid fa-heart"></i> Nuevo
+            </span>
+            <img src="${prod.imagen}" alt="${prod.nombre}">
+          </div>
+          <div class="product-body">
+            <div class="product-title">${prod.nombre}</div>
+            <div class="product-desc">${prod.descripcion}</div>
+            <div class="product-price">
+              ${formatearPrecio(prod.precio)}
+              <small>IVA incluido</small>
+            </div>
+            <div class="product-footer">
+              <select id="talla-${prod.id}">
+                <option value="" disabled selected>Talla</option>
+                ${prod.tallas.map(t => `<option value="${t}">${t}</option>`).join("")}
+              </select>
+              <button class="btn-add" onclick="agregarAlCarrito(${prod.id})">
+                <i class="fa-solid fa-plus"></i>
+                Agregar
+              </button>
+            </div>
+          </div>
+        `;
+
+        contenedor.appendChild(card);
+      });
+    }
+
+    function renderHeroDestacados() {
+      const contenedor = document.getElementById("heroDestacados");
+      contenedor.innerHTML = "";
+
+      productos.slice(0, 5).forEach(prod => {
+        const item = document.createElement("div");
+        item.className = "hero-item";
+        item.innerHTML = `
+          <img src="${prod.imagen}" alt="${prod.nombre}">
+          <div class="hero-item-info">
+            <h4>${prod.nombre}</h4>
+            <span>${formatearPrecio(prod.precio)}</span>
+          </div>
+        `;
+        contenedor.appendChild(item);
+      });
+    }
+
+    function agregarAlCarrito(idProducto) {
+      const producto = productos.find(p => p.id === idProducto);
+      if (!producto) return;
+
+      const selectTalla = document.getElementById(`talla-${idProducto}`);
+      const talla = selectTalla ? selectTalla.value : "";
+
+      if (!talla) {
+        showToast("Selecciona una talla antes de agregar 💡", "warning");
+        return;
+      }
+
+      const existente = carrito.find(
+        item => item.id === idProducto && item.talla === talla
+      );
+
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        carrito.push({
+          id: producto.id,
+          nombre: producto.nombre,
+          precio: producto.precio,
+          imagen: producto.imagen,
+          talla,
+          cantidad: 1
+        });
+      }
+
+      actualizarCarritoUI();
+      showToast("Agregado al carrito 🧺", "success");
+    }
+
+    function actualizarCarritoUI() {
+      const count = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const contenedor = document.getElementById("cartItems");
+      contenedor.innerHTML = "";
+
+      let total = 0;
+
+      if (carrito.length === 0) {
+        contenedor.innerHTML = `<p style="font-size:0.85rem; color:#9ca3af;">Tu carrito está vacío. Agrega uno de nuestros sacos para continuar 💕</p>`;
+      } else {
+        carrito.forEach(item => {
+          total += item.precio * item.cantidad;
+
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          div.innerHTML = `
+            <img src="${item.imagen}" alt="${item.nombre}">
+            <div>
+              <div class="cart-item-title">${item.nombre}</div>
+              <div class="cart-item-meta">Talla ${item.talla}</div>
+            </div>
+            <div class="cart-item-qty">
+              x${item.cantidad}<br>
+              <span style="font-size:0.75rem; color:#fbbf24;">${formatearPrecio(item.precio)}</span>
+            </div>
+          `;
+          contenedor.appendChild(div);
+        });
+      }
+
+      document.getElementById("cartItemsSummary").textContent =
+        `${count} prenda${count !== 1 ? "s" : ""}`;
+      document.getElementById("cartTotal").textContent = formatearPrecio(total);
+    }
+
+    function toggleCart(show) {
+      const backdrop = document.getElementById("cartBackdrop");
+      backdrop.style.display = show ? "flex" : "none";
+    }
+
+    function finalizarPorWhatsapp() {
+      if (carrito.length === 0) {
+        showToast("Tu carrito está vacío 🧺", "warning");
+        return;
+      }
+
+      let mensaje = "Hola 👋, quiero hacer este pedido de sacos:%0A%0A";
+
+      carrito.forEach((item, index) => {
+        mensaje += `${index + 1}. ${item.nombre}%0A`;
+        mensaje += `   - Talla: ${item.talla}%0A`;
+        mensaje += `   - Cantidad: ${item.cantidad}%0A`;
+        mensaje += `   - Precio: ${formatearPrecio(item.precio)}%0A`;
+        mensaje += `   - Foto: ${encodeURIComponent(item.imagen)}%0A%0A`;
+      });
+
+      mensaje += "Por favor confírmame disponibilidad de tallas y el valor total con envío. 💌";
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`;
+      window.open(url, "_blank");
+    }
+
+    function scrollToProductos() {
+      const seccion = document.getElementById("productos");
+      if (seccion) {
+        seccion.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    // Inicializar
+    renderProductos();
+    renderHeroDestacados();
+    actualizarCarritoUI();
+
+    // Cerrar carrito si hace clic fuera
+    document.getElementById("cartBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "cartBackdrop") {
+        toggleCart(false);
+      }
+    });
+  </script>
+</body>
+</html>
