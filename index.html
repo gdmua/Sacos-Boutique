@@ -1423,14 +1423,6 @@
       },
       {
         id: 72,
-        nombre: "Capa Cubos",
-        descripcion: "Textura gruesa, perfecto para noches frías.",
-        precio: 110000,
-        imagen: "https://i.imgur.com/NI3vZwj.jpeg",
-        tallas: ["Unica"]
-      },
-      {
-        id: 73,
         nombre: "Chaqueta Cuadros",
         descripcion: "Textura gruesa, perfecto para noches frías.",
         precio: 110000,
@@ -1438,7 +1430,7 @@
         tallas: ["Unica"]
       },
       {
-        id: 74,
+        id: 73,
         nombre: "Chaqueta Cuadros",
         descripcion: "Textura gruesa, perfecto para noches frías.",
         precio: 110000,
@@ -1722,6 +1714,22 @@
         toggleCart(false);
       }
     });
+    document.addEventListener("keydown", function(e) {
+    // Bloquea F12
+    if (e.key === "F12") {
+      e.preventDefault();
+    }
+
+    // Bloquea Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
+    if (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key)) {
+      e.preventDefault();
+    }
+
+    // Bloquea Ctrl+U (ver código fuente)
+    if (e.ctrlKey && e.key === "U") {
+      e.preventDefault();
+    }
+  });
   </script>
 </body>
 </html>
