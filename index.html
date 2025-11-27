@@ -322,23 +322,31 @@
       color: var(--muted);
     }
 
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1.1rem;
-    }
+    /* Contenedor de productos: ahora usa flex para que las cards midan siempre lo mismo */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  justify-content: center;
+}
 
-    .product-card {
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
-      border: 1px solid rgba(248, 250, 252, 0.95);
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-      position: relative;
-    }
+/* Card con ancho fijo para que se vean iguales en cualquier página */
+.product-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(248, 250, 252, 0.95);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  position: relative;
+
+  /* 👇 esto es lo importante */
+  width: 230px;        /* ancho fijo en desktop */
+  max-width: 100%;     /* que nunca se pase en móvil */
+}
+
 
     .product-card:hover {
       transform: translateY(-3px);
@@ -713,6 +721,46 @@
         padding-inline: 0.9rem;
       }
     }
+
+    .pagination {
+  margin-top: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.page-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  min-width: 32px;
+  cursor: pointer;
+  color: #4b5563;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.page-btn:hover:not(.page-btn--disabled) {
+  background: #f97373;
+  border-color: #f97373;
+  color: #fdf2f8;
+  transform: translateY(-1px);
+}
+
+.page-btn--active {
+  background: linear-gradient(135deg, #f97373, #ec4899);
+  border-color: transparent;
+  color: #fdf2f8;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.6);
+}
+
+.page-btn--disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
   </style>
 </head>
 <body>
@@ -725,11 +773,6 @@
           <div class="logo-text-sub">Hechos para ti</div>
         </div>
       </div>
-      <nav>
-        <a href="#productos">Colección</a>
-        <a href="#productos">Nuevos</a>
-        <a href="#productos">Ofertas</a>
-      </nav>
     </header>
 
     <main>
@@ -738,7 +781,6 @@
         <div class="hero-text">
           <div class="hero-badges">
             <div class="badge"><i class="fa-solid fa-star"></i> Nueva colección</div>
-            <div class="badge"><i class="fa-solid fa-truck"></i> Envíos nacionales</div>
           </div>
           <h1>Sacos para mujer <span>cómodos y elegantes</span>.</h1>
           <p>Elige el saco perfecto para tu día a día: telas suaves, colores modernos y tallas reales pensadas para mujeres reales.</p>
@@ -754,28 +796,26 @@
           </div>
         </div>
 
-        <!-- Carrusel simple con algunos sacos -->
         <div class="hero-gallery">
           <div class="hero-gallery-label">
             <i class="fa-solid fa-arrow-right-arrow-left"></i> Desliza para ver
           </div>
           <div class="hero-gallery-inner" id="heroDestacados">
-            <!-- JS insertará algunos productos destacados -->
           </div>
         </div>
       </section>
 
-      <!-- PRODUCTOS -->
       <section id="productos">
-        <div class="section-header">
-          <h2>Nuestros sacos</h2>
-          <p>Selecciona la talla y agrégalo al carrito. Luego finalizas por WhatsApp 💕</p>
-        </div>
+            <div class="section-header">
+                <h2>Nuestros sacos</h2>
+                <p>Selecciona la talla y agrégalo al carrito. Luego finalizas por WhatsApp 💕</p>
+            </div>
 
-        <div class="products-grid" id="lista-productos">
-          <!-- JS llena las tarjetas aquí -->
-        </div>
-      </section>
+            <div class="products-grid" id="lista-productos">
+            </div>
+
+            <div id="paginacion" class="pagination"></div>
+            </section>
     </main>
   </div>
 
@@ -821,37 +861,580 @@
     const productos = [
       {
         id: 1,
-        nombre: "Saco tejido ideal para clima frio",
-        precio: 0,
+        nombre: "Buzo Stella",
         descripcion: "Tejido suave, ideal para clima fresco.",
-        precio: 0,
+        precio: 95000,
         imagen: "https://i.imgur.com/psBxXkw.jpeg",
-        tallas: ["S", "M", "L", "XL"]
+        tallas: ["Unica"]
       },
       {
         id: 2,
-        nombre: "Saco tejido ideal para clima frio",
-        precio: 0,
+        nombre: "Buzo Stella",
+        precio: 95000,
         descripcion: "Tejido suave, ideal para clima fresco.",
         imagen: "https://i.imgur.com/c7XyqeJ.jpeg",
-        tallas: ["S", "M", "L", "XL"]
+        tallas: ["Unica"]
       },
       {
         id: 3,
-        nombre: "Saco tejido ideal para clima frio",
-        precio: 0,
+        nombre: "Buzo Stella",
+        precio: 95000,
         descripcion: "Tejido suave, ideal para clima fresco.",
         imagen: "https://i.imgur.com/9fwVqsz.jpeg",
-        tallas: ["S", "M", "L", "XL"]
+        tallas: ["Unica"]
       },
       {
         id: 4,
-        nombre: "Saco tejido crema",
+        nombre: "Buzo Stella",
         descripcion: "Textura gruesa, perfecto para noches frías.",
-        precio: 0,
+        precio: 95000,
         imagen: "https://i.imgur.com/f9PXqSQ.jpeg",
-        tallas: ["S", "M", "L"]
-      }
+        tallas: ["Unica"]
+      },
+      {
+        id: 5,
+        nombre: "Buzo Stella",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 95000,
+        imagen: "https://i.imgur.com/xrlQC8h.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 6,
+        nombre: "Buzo Stella",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 95000,
+        imagen: "https://i.imgur.com/Bf4Coyn.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 7,
+        nombre: "Buzo Stella",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 95000,
+        imagen: "https://i.imgur.com/cWUtGPE.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 8,
+        nombre: "Buzo Stella",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 95000,
+        imagen: "https://i.imgur.com/uxoJ8KO.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 9,
+        nombre: "Buzo Perlado",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 70000,
+        imagen: "https://i.imgur.com/Ce8AUcM.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 10,
+        nombre: "Buzo Perlado",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 70000,
+        imagen: "https://i.imgur.com/3FaZiHa.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 11,
+        nombre: "Buzo Perlado",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 70000,
+        imagen: "https://i.imgur.com/OQXybns.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 12,
+        nombre: "Buzo Perlado",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 70000,
+        imagen: "https://i.imgur.com/OmpilTU.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 13,
+        nombre: "Buzo Perlado",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 70000,
+        imagen: "https://i.imgur.com/xq7uGP2.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 14,
+        nombre: "Buzo Bordado",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 88000,
+        imagen: "https://i.imgur.com/mr9DA5s.jpeg",
+        tallas: ["Unica"]
+      },
+       {
+        id: 15,
+        nombre: "Buzo Bordado",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 88000,
+        imagen: "https://i.imgur.com/sdihnZx.jpeg",
+        tallas: ["Unica"]
+      },
+       {
+        id: 16,
+        nombre: "Buzo Bordado",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 88000,
+        imagen: "https://i.imgur.com/xV0SbJN.jpeg",
+        tallas: ["Unica"]
+      },
+       {
+        id: 17,
+        nombre: "Buzo Bordado",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 88000,
+        imagen: "https://i.imgur.com/g6dbhxS.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 18,
+        nombre: "Chaqueta Cuadros",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 150000,
+        imagen: "https://i.imgur.com/qLqRa1v.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 19,
+        nombre: "Gaban Luci",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 70000,
+        imagen: "https://i.imgur.com/booiygD.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 20,
+        nombre: "Gaban Luci",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 70000,
+        imagen: "https://i.imgur.com/DfUExFx.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 21,
+        nombre: "Gaban Luci",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 70000,
+        imagen: "https://i.imgur.com/2gLKkr5.jpeg",
+        tallas: ["Unica"]
+      },
+       {
+        id: 22,
+        nombre: "Gaban Luci",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 70000,
+        imagen: "https://i.imgur.com/2uMs3tP.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 23,
+        nombre: "Chaqueta Gallineto",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 130000,
+        imagen: "https://i.imgur.com/F4OX85M.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 24,
+        nombre: "Buzo Alexa",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 78000,
+        imagen: "https://i.imgur.com/FU09nuN.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 25,
+        nombre: "Buzo Alexa",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 78000,
+        imagen: "https://i.imgur.com/EVHHm2J.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 26,
+        nombre: "Buzo Alexa",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 78000,
+        imagen: "https://i.imgur.com/RDkfMZJ.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 27,
+        nombre: "Buzo Alexa",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 78000,
+        imagen: "https://i.imgur.com/8nwMfSz.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 28,
+        nombre: "Manga Ancha",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 76000,
+        imagen: "https://i.imgur.com/zljMQt1.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 29,
+        nombre: "Manga Ancha",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 76000,
+        imagen: "https://i.imgur.com/75ggKAE.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 30,
+        nombre: "Manga Ancha",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 76000,
+        imagen: "https://i.imgur.com/WqKhEom.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 31,
+        nombre: "Manga Ancha",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 76000,
+        imagen: "https://i.imgur.com/kQVKwnT.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 32,
+        nombre: "Manga Ancha",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 76000,
+        imagen: "https://i.imgur.com/l7cTsos.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 33,
+        nombre: "Cuadros",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/GHmWWBf.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 34,
+        nombre: "Cuadros",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/dEv2CF9.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 35,
+        nombre: "Cuadros",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/4Qv2HU7.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 36,
+        nombre: "Cuadros",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/91jqOma.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 37,
+        nombre: "Busos Osos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/poldaSJ.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 38,
+        nombre: "Busos Osos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/uKQ9CxQ.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 39,
+        nombre: "Busos Osos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/OkQwjAS.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 40,
+        nombre: "Busos Osos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/9RY7Nb6.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 41,
+        nombre: "Busos Osos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/oWRmvTI.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 42,
+        nombre: "Busos Osos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 77000,
+        imagen: "https://i.imgur.com/GWChSq2.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 43,
+        nombre: "Conjunto Unicolor",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 140000,
+        imagen: "https://i.imgur.com/8L2ElFx.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 44,
+        nombre: "Conjunto Unicolor",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 140000,
+        imagen: "https://i.imgur.com/sX2Nphx.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 45,
+        nombre: "Mariposa Perla",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 68000,
+        imagen: "https://i.imgur.com/XWIkUIt.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 46,
+        nombre: "Mariposa Perla",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 68000,
+        imagen: "https://i.imgur.com/syaMpr7.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 47,
+        nombre: "Mariposa Perla",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 68000,
+        imagen: "https://i.imgur.com/cD3k2G2.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 48,
+        nombre: "Mariposa Perla",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 68000,
+        imagen: "https://i.imgur.com/UOxOuiI.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 49,
+        nombre: "Buzo Patricia",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 73000,
+        imagen: "https://i.imgur.com/Yeh7JI3.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 51,
+        nombre: "Buzo Patricia",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 73000,
+        imagen: "https://i.imgur.com/dxBh4op.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 52,
+        nombre: "Buzo Patricia",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 73000,
+        imagen: "https://i.imgur.com/eZFF5Hx.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 53,
+        nombre: "Buzo Patricia",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 73000,
+        imagen: "https://i.imgur.com/JMU7Qtk.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 54,
+        nombre: "Abierto Yan",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 79000,
+        imagen: "https://i.imgur.com/634sOHu.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 55,
+        nombre: "Abierto Yan",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 79000,
+        imagen: "https://i.imgur.com/aq9k70J.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 56,
+        nombre: "Abierto Yan",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 79000,
+        imagen: "https://i.imgur.com/sCQO8qU.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 57,
+        nombre: "Abierto Yan",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 79000,
+        imagen: "https://i.imgur.com/mhwPiAS.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 58,
+        nombre: "Abierto Yan",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 79000,
+        imagen: "https://i.imgur.com/nrhHxsP.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 59,
+        nombre: "Abierto Yan",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 79000,
+        imagen: "https://i.imgur.com/XzTfD7x.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 61,
+        nombre: "Saco Boton Flor",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 76000,
+        imagen: "https://i.imgur.com/7tYjPS5.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 62,
+        nombre: "Saco Boton Flor",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 76000,
+        imagen: "https://i.imgur.com/YeN6txD.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 63,
+        nombre: "Saco Boton Flor",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 76000,
+        imagen: "https://i.imgur.com/rNHRGE3.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 64,
+        nombre: "Buzo Tamara",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 78000,
+        imagen: "https://i.imgur.com/E1yHHdP.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 65,
+        nombre: "Buzo Tamara",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 78000,
+        imagen: "https://i.imgur.com/BU6Ooa2.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 66,
+        nombre: "Buzo Tamara",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 78000,
+        imagen: "https://i.imgur.com/Xr8Sqwd.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 67,
+        nombre: "Capa Cubos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 110000,
+        imagen: "https://i.imgur.com/Xfvzmt5.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 68,
+        nombre: "Capa Cubos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 110000,
+        imagen: "https://i.imgur.com/4W7T8c8.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 69,
+        nombre: "Capa Cubos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 110000,
+        imagen: "https://i.imgur.com/qtjyCGI.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 70,
+        nombre: "Capa Cubos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 110000,
+        imagen: "https://i.imgur.com/xgYyhLF.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 71,
+        nombre: "Capa Cubos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 110000,
+        imagen: "https://i.imgur.com/NI3vZwj.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 72,
+        nombre: "Capa Cubos",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 110000,
+        imagen: "https://i.imgur.com/NI3vZwj.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 73,
+        nombre: "Chaqueta Cuadros",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 110000,
+        imagen: "https://i.imgur.com/u8jUZCg.jpeg",
+        tallas: ["Unica"]
+      },
+      {
+        id: 74,
+        nombre: "Chaqueta Cuadros",
+        descripcion: "Textura gruesa, perfecto para noches frías.",
+        precio: 110000,
+        imagen: "https://i.imgur.com/OYA8dFH.jpeg",
+        tallas: ["Unica"]
+      },
     ];
 
     const carrito = [];
@@ -886,44 +1469,115 @@
       }, 2500);
     }
 
+        const itemsPerPage = 4;   
+        let currentPage = 1;
+
+
     function renderProductos() {
-      const contenedor = document.getElementById("lista-productos");
-      contenedor.innerHTML = "";
+  const contenedor = document.getElementById("lista-productos");
+  contenedor.innerHTML = "";
 
-      productos.forEach(prod => {
-        const card = document.createElement("article");
-        card.className = "product-card";
+  // calcular productos de la página actual
+  const start = (currentPage - 1) * itemsPerPage;
+  const end = start + itemsPerPage;
+  const paginaProductos = productos.slice(start, end);
 
-        card.innerHTML = `
-          <div class="product-img-wrapper">
-            <span class="product-pill">
-              <i class="fa-solid fa-heart"></i> Nuevo
-            </span>
-            <img src="${prod.imagen}" alt="${prod.nombre}">
-          </div>
-          <div class="product-body">
-            <div class="product-title">${prod.nombre}</div>
-            <div class="product-desc">${prod.descripcion}</div>
-            <div class="product-price">
-              ${formatearPrecio(prod.precio)}
-              <small>IVA incluido</small>
-            </div>
-            <div class="product-footer">
-              <select id="talla-${prod.id}">
-                <option value="" disabled selected>Talla</option>
-                ${prod.tallas.map(t => `<option value="${t}">${t}</option>`).join("")}
-              </select>
-              <button class="btn-add" onclick="agregarAlCarrito(${prod.id})">
-                <i class="fa-solid fa-plus"></i>
-                Agregar
-              </button>
-            </div>
-          </div>
-        `;
+  paginaProductos.forEach(prod => {
+    const card = document.createElement("article");
+    card.className = "product-card";
 
-        contenedor.appendChild(card);
-      });
+    card.innerHTML = `
+      <div class="product-img-wrapper">
+        <span class="product-pill">
+          <i class="fa-solid fa-heart"></i> Nuevo
+        </span>
+        <img src="${prod.imagen}" alt="${prod.nombre}">
+      </div>
+      <div class="product-body">
+        <div class="product-title">${prod.nombre}</div>
+        <div class="product-desc">${prod.descripcion}</div>
+        <div class="product-price">
+          ${formatearPrecio(prod.precio)}
+          <small>IVA incluido</small>
+        </div>
+        <div class="product-footer">
+          <select id="talla-${prod.id}">
+            <option value="" disabled selected>Talla</option>
+            ${prod.tallas.map(t => `<option value="${t}">${t}</option>`).join("")}
+          </select>
+          <button class="btn-add" onclick="agregarAlCarrito(${prod.id})">
+            <i class="fa-solid fa-plus"></i>
+            Agregar
+          </button>
+        </div>
+      </div>
+    `;
+
+    contenedor.appendChild(card);
+  });
+
+  renderPaginacion();
+}
+
+    function renderPaginacion() {
+  const totalPages = Math.ceil(productos.length / itemsPerPage);
+  const pagCont = document.getElementById("paginacion");
+
+  if (!pagCont) return;
+
+  // si solo hay 1 página, ocultamos la paginación
+  if (totalPages <= 1) {
+    pagCont.style.display = "none";
+    return;
+  }
+
+  pagCont.style.display = "flex";
+  pagCont.innerHTML = "";
+
+  // botón Anterior
+  const prevBtn = document.createElement("button");
+  prevBtn.textContent = "‹";
+  prevBtn.className = "page-btn";
+  if (currentPage === 1) prevBtn.classList.add("page-btn--disabled");
+  prevBtn.onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderProductos();
+      scrollToProductos();
     }
+  };
+  pagCont.appendChild(prevBtn);
+
+  // botones de número de página
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = i;
+    btn.className = "page-btn";
+    if (i === currentPage) btn.classList.add("page-btn--active");
+    btn.onclick = () => {
+      currentPage = i;
+      renderProductos();
+      scrollToProductos();
+    };
+    pagCont.appendChild(btn);
+  }
+
+  // botón Siguiente
+  const nextBtn = document.createElement("button");
+  nextBtn.textContent = "›";
+  nextBtn.className = "page-btn";
+  if (currentPage === totalPages) nextBtn.classList.add("page-btn--disabled");
+  nextBtn.onclick = () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderProductos();
+      scrollToProductos();
+    }
+  };
+  pagCont.appendChild(nextBtn);
+}
+
+
 
     function renderHeroDestacados() {
       const contenedor = document.getElementById("heroDestacados");
