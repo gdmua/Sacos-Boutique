@@ -722,13 +722,16 @@
       }
     }
 
-    .pagination {
+   .pagination {
   margin-top: 1.2rem;
+  margin-bottom: 6.5rem; /* 👈 deja espacio para el botón flotante */
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 0.4rem;
 }
+
 
 .page-btn {
   border-radius: 999px;
@@ -760,6 +763,13 @@
   opacity: 0.4;
   cursor: default;
 }
+
+@media (max-width: 480px) {
+  .pagination {
+    margin-bottom: 5.5rem; /* un poco más alto en pantallas pequeñas */
+  }
+}
+
 
   </style>
 </head>
@@ -1715,3 +1725,4 @@
   </script>
 </body>
 </html>
+
